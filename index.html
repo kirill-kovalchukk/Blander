@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suntera HB-703B</title>
+
+<style>
+:root {
+  --accent:#ff6a00; /* помаранчевий */
+  --dark:#222;       /* темний текст */
+  --light:#fff;      /* білий фон */
+  --grey:#555;       /* темно-сірий текст */
+}
+
+* {margin:0; padding:0; box-sizing:border-box; font-family:system-ui, sans-serif;}
+html {scroll-behavior:smooth;}
+body {background: var(--light); color: var(--dark);}
+
+/* ---------- HERO ---------- */
+.hero {
+  position: relative;
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+  background: var(--light);
+}
+
+.hero-box {
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-box h1 {
+  font-size: clamp(28px,5vw,50px);
+  color: var(--dark);
+  margin-bottom: 15px;
+}
+
+.hero-box p {
+  font-size: 18px;
+  color: var(--grey);
+  margin-bottom: 20px;
+}
+
+.price {
+  font-size: 28px;
+  margin-bottom: 30px;
+}
+.price .old { text-decoration: line-through; color: var(--grey); margin-left: 10px; }
+.price .new { color: var(--accent); font-weight: bold; }
+
+.btn {
+  display: block;
+  margin: 0 auto;
+  padding: 16px 40px;
+  border-radius: 50px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 18px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 40px rgba(255,106,0,0.4);
+}
+
+/* ---------- VIDEO SECTION ---------- */
+.video-section {
+  position: relative;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.video-section h2 {
+  margin-bottom: 30px;
+  font-size: 32px;
+  color: var(--dark);
+}
+
+.video-section video {
+  width: 100%;
+  max-width: 900px;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+/* ---------- SECTIONS ---------- */
+.section {
+  max-width: 1200px;
+  margin: 80px auto;
+  padding: 0 20px;
+}
+
+.section h2 {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 40px;
+  color: var(--dark);
+}
+
+/* ---------- CARDS ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+.card {
+  background: #f9f9f9;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+  transition: 0.3s;
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.card.show { opacity:1; transform:translateY(0); }
+.card:hover { transform:translateY(-8px); }
+.card h3 { color: var(--accent); margin-bottom:10px; }
+
+/* ---------- GALLERY ---------- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+  gap: 15px;
+}
+
+.gallery img {
+  width: 100%;
+  border-radius: 15px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.gallery img.show { opacity:1; transform:translateY(0); }
+.gallery img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+/* ---------- ORDER / FORM ---------- */
+.order {
+  background: var(--light);
+  padding: 70px 0;
+}
+
+.order form {
+  max-width: 500px;
+  margin: auto;
+  display: grid;
+  gap: 15px;
+}
+
+.order input {
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--grey);
+  font-size: 16px;
+}
+
+.order button {
+  padding: 16px;
+  border-radius: 50px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.order button:hover {
+  box-shadow: 0 15px 40px rgba(255,106,0,0.4);
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+  background: #222;
+  color: #aaa;
+  text-align: center;
+  padding: 25px;
+  font-size: 14px;
+}
+
+/* ---------- ANIMATION ---------- */
+@keyframes fadeUp {
+  from {opacity:0; transform:translateY(40px);}
+  to {opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-box">
+    <h1>Suntera HB-703B — твій кухонний супергерой</h1>
+    <p>4 в 1: подрібнює, збиває, змішує і замішує тісто — швидко, тихо та ефективно</p>
+    <div class="price">
+      <span class="new">1599 грн</span>
+      <span class="old">1999 грн</span>
+    </div>
+    <a href="https://forms.gle/U68hkmjeXLcxtc6X6" class="btn" target="_blank">Замовити зараз</a>
+  </div>
+</section>
+
+<!-- VIDEO SECTION -->
+<section class="video-section">
+  <h2>Блендер у роботі</h2>
+<video src="video/document_5388600616786366377.mp4" controls autoplay muted loop playsinline style="width:100%; max-width:900px; border-radius:20px; box-shadow:0 20px 40px rgba(0,0,0,0.1);"></video>
+
+</section>
+
+<!-- Переваги -->
+<section class="section">
+  <h2>Переваги</h2>
+  <div class="grid">
+    <div class="card"><h3>1000 Вт</h3>Потужність для будь-яких продуктів</div>
+    <div class="card"><h3>4 в 1</h3>Блендер, вінчик, подрібнювач, тісто</div>
+    <div class="card"><h3>Turbo</h3>Максимальна швидкість</div>
+    <div class="card"><h3>Steel</h3>Нержавіюча сталь</div>
+    <div class="card"><h3>LED</h3>Контроль процесу</div>
+    <div class="card"><h3>Compact</h3>Легкий і компактний</div>
+  </div>
+</section>
+
+<!-- Галерея -->
+<section class="section">
+  <h2>Галерея блендера</h2>
+  <div class="gallery">
+    <img src="img/photo_5388600617246331393_y.jpg" alt="Suntera HB-703B 1">
+    <img src="img/photo_5388600617246331392_y.jpg" alt="Suntera HB-703B 2">
+    <img src="img/photo_5388600617246331394_y.jpg" alt="Suntera HB-703B 3">
+    <img src="img/photo_5388600617246331395_y.jpg" alt="Suntera HB-703B 4">
+    <img src="img/photo_5388600617246331391_y.jpg" alt="Suntera HB-703B 5">
+    <img src="img/photo_5388600617246331390_y.jpg" alt="Suntera HB-703B 6">
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section">
+  <h2>FAQ</h2>
+  <div class="grid">
+    <div class="card"><h3>Потужність</h3>1000 Вт + Turbo</div>
+    <div class="card"><h3>Комплектація</h3>600 мл, вінчик, подрібнювач, тісто</div>
+    <div class="card"><h3>Миття</h3>Корпус — не можна</div>
+    <div class="card"><h3>Гарантія</h3>6 місяців</div>
+  </div>
+</section>
+<footer>
+  © Suntera HB-703B
+</footer>
+
+<script>
+const cards = document.querySelectorAll('.card');
+const galleryImages = document.querySelectorAll('.gallery img');
+
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+    }
+  });
+},{threshold:0.2});
+
+cards.forEach(card=>observer.observe(card));
+galleryImages.forEach(img=>observer.observe(img));
+</script>
+
+</body>
+</html>
